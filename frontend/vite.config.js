@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 
 // 後端位置（可用 BACKEND_ORIGIN 覆寫，例如後端跑在別台機器時）
 const BACKEND = process.env.BACKEND_ORIGIN || 'http://127.0.0.1:5000'
@@ -43,9 +44,69 @@ const optimizeDeps = {
   ],
 }
 
+// PWA：manifest 與 service worker。只在 build 出來的版本生效，dev 模式不註冊。
+const pwa = VitePWA({
+  // 有新版時只提示、由使用者按下才重新整理（見 PwaStatus.jsx），
+  // 避免對話到一半頁面自己重載。
+  registerType: 'prompt',
+  includeAssets: ['favicon.png', 'apple-touch-icon.png'],
+  manifest: {
+    id: '/',
+    name: '啡你莫屬 CafeMatch',
+    short_name: '啡你莫屬',
+    description: '透過人格測驗與探索系統，找到最適合自己風格的咖啡廳。',
+    lang: 'zh-Hant',
+    start_url: '/',
+    scope: '/',
+    display: 'standalone',
+    theme_color: '#d5bea4',
+    background_color: '#ddccb9',
+    icons: [
+      { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  },
+  workbox: {
+    // 預先快取網站外殼；店家照片較多，改成看過才快取（見 runtimeCaching）
+    globPatterns: ['**/*.{js,css,html,svg,woff2}', 'assets/**/*.{png,jpg}'],
+    maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+    cleanupOutdatedCaches: true,
+    navigateFallback: '/index.html',
+    // 後端路徑一定要直接打到伺服器：/login 與 /auth/callback 是整頁導覽，
+    // 被快取的首頁接走的話 Google 登入會壞掉。清單跟上面的 backendPaths 一致。
+    navigateFallbackDenylist: [
+      new RegExp(`^(${backendPaths.join('|')})([/?]|$)`),
+      /^\/cafes\//,
+    ],
+    // /api 刻意不快取：內容因登入者而異，舊資料比沒有資料更糟
+    runtimeCaching: [
+      {
+        urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/cafes/'),
+        handler: 'StaleWhileRevalidate',
+        options: { cacheName: 'cafe-photos', expiration: { maxEntries: 80 } },
+      },
+      {
+        urlPattern: /^https:\/\/fonts\.googleapis\.com\//,
+        handler: 'StaleWhileRevalidate',
+        options: { cacheName: 'google-fonts-css' },
+      },
+      {
+        urlPattern: /^https:\/\/fonts\.gstatic\.com\//,
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'google-fonts-files',
+          cacheableResponse: { statuses: [0, 200] },
+          expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+        },
+      },
+    ],
+  },
+})
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pwa],
   optimizeDeps,
   server: {
     host: true,        // 綁定 0.0.0.0，外部連線才進得來

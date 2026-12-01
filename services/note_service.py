@@ -42,7 +42,6 @@ class NoteService:
                 'created_at': note.created_at.strftime('%Y-%m-%d %H:%M') if note.created_at else '',
                 'user_name': author.name if author else '匿名',
                 'user_picture': author.picture if author else '',
-                'user_email': author.email if author else '',
                 'like_count': like_counts.get(note.id, 0),
                 'comment_count': comment_counts.get(note.id, 0),
                 'is_liked': note.id in user_liked_set
@@ -144,7 +143,6 @@ class NoteService:
                 'created_at': c.created_at.strftime('%Y-%m-%d %H:%M:%S'),
                 'author': {
                     'name': author.name if author else '未知',
-                    'email': author.email if author else '',
                     'avatar': author.picture if author else None
                 }
             })
