@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import CafePhoto from '../cafe/CafePhoto';
 
@@ -49,9 +49,28 @@ export function CafeTile({ cafe, badge, active, morph, onSelect, onHover }) {
 /**
  * 「你可能會喜歡／為你推薦」：標題列（含左右捲動鈕）＋一排方形店家卡。
  * items: [{ cafe, badge }]，badge 只給 AI 推薦的店（例如「AI 推薦 1」），其他店不貼標籤。
+ * scrollResetKey: 這個值一變就把列表捲回最前面（首頁傳入 AI 推薦的店家 id，有新推薦時讓使用者馬上看到）
  */
-export default function CafeRail({ title, hint, action, items, isLoading, activeId, morphId, onSelect, onHover, emptyText }) {
+export default function CafeRail({
+  title, hint, action, items, isLoading, activeId, morphId, onSelect, onHover, emptyText, scrollResetKey,
+}) {
   const scrollerRef = useRef(null);
+
+  // 新的推薦會插在列表最前面，但 scroll-snap 會讓瀏覽器留在原本對齊的那張卡上，
+  // 推薦的店反而被擠到左邊看不到。推薦一變就捲回開頭（減少動態效果時直接跳過去）。
+  // 瀏覽器是在下一次繪製時才把列表移到原本那張卡，比這個 effect 晚，
+  // 所以要等兩個畫格（重新對齊完成後）再捲，否則會被它蓋掉。
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const el = scrollerRef.current;
+        if (!el || el.scrollLeft === 0) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [scrollResetKey]);
 
   const scrollBy = (dir) => {
     const el = scrollerRef.current;

@@ -213,6 +213,7 @@ export default function HomePage() {
                 </button>
               )}
               items={railItems}
+              scrollResetKey={aiRecommended.join(',')}
               isLoading={isLoading}
               activeId={hoveredId ?? selectedId}
               morphId={morphId}
