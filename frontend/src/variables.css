@@ -78,10 +78,10 @@
 }
 
 /* 裝成 App 的手機／平板：沒有瀏覽器的網址列與工具列墊著，上下再多內收一點。
-   頂部多留 20px：太少時導覽列貼著狀態列／動態島，看起來像被蓋到（實機確認 16px 仍不夠） */
+   頂部多留 30px：太少時導覽列貼著狀態列／動態島，看起來像被蓋到（實機確認 16px、20px 都不夠） */
 @media (display-mode: standalone) and (max-width: 1099px) {
     :root {
-        --inset-top: calc(env(safe-area-inset-top, 0px) + 20px);
+        --inset-top: calc(env(safe-area-inset-top, 0px) + 30px);
         --inset-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     }
 }
