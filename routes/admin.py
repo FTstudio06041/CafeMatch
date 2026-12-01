@@ -44,8 +44,10 @@ def admin_delete_user(user_id):
     email = target.email
     
     from services.user_service import delete_user_data
-    delete_user_data(target.id)
-    db.session.commit()
+    try:
+        delete_user_data(target.id)
+    except Exception:
+        return jsonify({'error': '刪除失敗，請查看後端日誌'}), 500
     AdminService.log_action(current_email, '刪除用戶', f'已刪除 {email}')
     return jsonify({'success': True})
 
