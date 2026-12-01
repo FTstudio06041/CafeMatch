@@ -6,6 +6,7 @@ import { ChatProvider } from './context/ChatContext';
 import './App.css';
 import GlobalAnnouncementModal from './components/GlobalAnnouncementModal';
 import AppShell from './components/layout/AppShell';
+import PwaStatus from './components/PwaStatus';
 
 // 延遲載入 (Lazy Loading) 頁面元件
 const loadHomePage = () => import('./pages/HomePage');
@@ -55,6 +56,7 @@ function AppContent() {
 function App() {
   return (
     <ToastProvider>
+      <PwaStatus />
       <AuthProvider>
         <AppContent />
       </AuthProvider>
