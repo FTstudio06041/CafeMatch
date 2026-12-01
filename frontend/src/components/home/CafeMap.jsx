@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { MAP_STYLE_URL, applyLatteTheme } from './mapTheme';
+import { MAP_STYLE_URL, applyMapTheme, readPointColors, repaintMap } from './mapTheme';
+import { useTheme } from '../../context/ThemeContext';
 import './CafeMap.css';
 
 // 花蓮市區；拿不到任何座標時的預設視角
 const HUALIEN_CENTER = [121.6045, 23.9785];
-const ESPRESSO = '#4e342e';
-const MUTED = '#a1887f';
 const FONT_BOLD = ['Noto Sans Bold'];
 
 // lucide「coffee」圖示（和站上其他地方同一套），marker 是原生 DOM，不能直接放 React 元件
 const COFFEE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>';
 
 // 跨次掛載保留：切到測驗頁再回來時，地圖不必重新下載樣式，也停在離開前的位置
-let themedStyleCache = null;
+// （存原始樣式，套哪個主題的顏色在建地圖時才決定）
+let rawStyleCache = null;
 let lastCamera = null;
 
 const hasCoords = (c) => Number.isFinite(c?.lat) && Number.isFinite(c?.lng);
@@ -87,10 +87,13 @@ export default function CafeMap({ cafes, recommendedIds = [], selectedId, hovere
   const latestRef = useRef({ cafes, recommendedIds });
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const { theme } = useTheme();
+  const themeRef = useRef(theme);
 
   useEffect(() => {
     handlersRef.current = { onSelect, onHover };
     latestRef.current = { cafes, recommendedIds };
+    themeRef.current = theme;
   });
 
   // ---- 建立地圖（只做一次）----
@@ -100,19 +103,18 @@ export default function CafeMap({ cafes, recommendedIds = [], selectedId, hovere
     let resizeObserver = null;
 
     (async () => {
-      let style = themedStyleCache;
-      if (!style) {
+      if (!rawStyleCache) {
         try {
           const res = await fetch(MAP_STYLE_URL);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          style = applyLatteTheme(await res.json());
-          themedStyleCache = style;
+          rawStyleCache = await res.json();
         } catch {
           if (!cancelled) setFailed(true);
           return;
         }
       }
       if (cancelled || !containerRef.current) return;
+      const style = applyMapTheme(rawStyleCache, themeRef.current);
 
       const isTouch = window.matchMedia('(pointer: coarse)').matches;
       map = new maplibregl.Map({
@@ -141,6 +143,7 @@ export default function CafeMap({ cafes, recommendedIds = [], selectedId, hovere
       // 畫完第一個完整畫面才觸發，網路慢時圖釘會晚好幾秒才出現
       const setup = () => {
         if (cancelled || map.getSource('cafes')) return;
+        const colors = readPointColors();
         map.addSource('cafes', {
           type: 'geojson',
           data: toGeoJSON([]),
@@ -151,25 +154,25 @@ export default function CafeMap({ cafes, recommendedIds = [], selectedId, hovere
         map.addLayer({
           id: 'cafe-clusters', type: 'circle', source: 'cafes', filter: ['has', 'point_count'],
           paint: {
-            'circle-color': ESPRESSO,
+            'circle-color': colors.point,
             'circle-opacity': 0.88,
             'circle-radius': ['step', ['get', 'point_count'], 16, 6, 20, 15, 25],
             'circle-stroke-width': 3,
-            'circle-stroke-color': '#fffaf3',
+            'circle-stroke-color': colors.ring,
           },
         });
         map.addLayer({
           id: 'cafe-cluster-count', type: 'symbol', source: 'cafes', filter: ['has', 'point_count'],
           layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': FONT_BOLD, 'text-size': 13 },
-          paint: { 'text-color': '#fffaf3' },
+          paint: { 'text-color': colors.pointText },
         });
         map.addLayer({
           id: 'cafe-points', type: 'circle', source: 'cafes', filter: ['!', ['has', 'point_count']],
           paint: {
-            'circle-color': ['case', ['get', 'open'], ESPRESSO, MUTED],
+            'circle-color': ['case', ['get', 'open'], colors.point, colors.muted],
             'circle-radius': ['case', ['boolean', ['feature-state', 'active'], false], 11, 7],
             'circle-stroke-width': 2.5,
-            'circle-stroke-color': '#fffaf3',
+            'circle-stroke-color': colors.ring,
           },
         });
 
@@ -217,6 +220,19 @@ export default function CafeMap({ cafes, recommendedIds = [], selectedId, hovere
       mapRef.current = null;
     };
   }, []);
+
+  // ---- 換主題：底圖與店家圓點逐層改色（不重建地圖，鏡頭和圖釘都留著）----
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    repaintMap(map, theme);
+    const colors = readPointColors();
+    map.setPaintProperty('cafe-clusters', 'circle-color', colors.point);
+    map.setPaintProperty('cafe-clusters', 'circle-stroke-color', colors.ring);
+    map.setPaintProperty('cafe-cluster-count', 'text-color', colors.pointText);
+    map.setPaintProperty('cafe-points', 'circle-color', ['case', ['get', 'open'], colors.point, colors.muted]);
+    map.setPaintProperty('cafe-points', 'circle-stroke-color', colors.ring);
+  }, [ready, theme]);
 
   // ---- 圖釘資料：推薦的店另外畫大頭針，不放進聚合 ----
   useEffect(() => {

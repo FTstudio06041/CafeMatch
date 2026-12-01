@@ -1,0 +1,413 @@
+/* =========================================
+   主題色票：經典咖啡 / 深夜咖啡 / 極簡白 / 極簡黑
+   —— 所有「顏色」token 的單一來源。尺寸、間距、字級等不隨主題變的 token
+      在 variables.css。
+
+   切換方式：<html data-theme="…">（ThemeContext 負責寫入，index.html 的
+   內嵌腳本會在第一次繪製前先套上，避免閃一下預設主題）。
+   沒有 data-theme 時就是經典咖啡。
+
+   新增顏色時四個區塊都要補，元件裡只引用這裡的語意名稱，不要再寫 hex。
+   半透明請用 color-mix(in srgb, var(--token) N%, transparent)。
+
+   語意分組：
+     底色/表面   --bg-main 頁面底、--surface 奶油色面板、--bg-card 白卡/輸入框…
+     文字        --text-main / --text-light / --text-placeholder
+     主要動作    --accent-color + --on-accent（品牌字、主要按鈕）
+     深色方塊    --emph-bg + --on-emph（草圖裡的大塊深色區：地圖框、測驗入口、咖啡紀錄）
+     實心小元件  --solid-bg + --on-solid（目前頁標記、頭像、已選篩選、送出鈕、圖釘）
+     品牌次色    --brand-secondary（推薦標籤、對焦外框、公告）
+     照片上的字  --on-photo / --photo-scrim（不論主題，照片上永遠是淺字配深色漸層）
+   ========================================= */
+
+/* ---------- 經典咖啡（預設）：拿鐵奶泡底 + 濃縮咖啡色方塊 ---------- */
+:root,
+:root[data-theme="classic"] {
+    color-scheme: light;
+
+    /* 底色 / 表面 */
+    --bg-main: #ddccb9;
+    --bg-sidebar: #d6c2a5;
+    --bg-card: #ffffff;
+    --bg-subtle: #f5f0eb;
+    --surface: #fffaf3;
+    --surface-hover: #ffffff;
+    --surface-soft: #fffdfa;
+    --surface-alt: #f9f5f0;
+    --row-hover: #fdfbf8;
+    --latte-surface: #f6eee4;
+    --surface-sunken: #f3ebe1;
+    --surface-sunken-strong: #e6d6c3;
+    --tile-placeholder: #c9b8a6;
+    --msg-user: #e4d3c3;
+    --paper: #fbf6ee;
+    --border-color: #e0d6cc;
+    --divider: #f0ebe5;
+
+    /* 文字 */
+    --text-main: #4e342e;
+    --text-light: #6b4736;
+    --text-placeholder: #8d7769;
+    --hover-color: #b5a191;
+
+    /* 主要動作 */
+    --accent-color: #432a00;
+    --accent-hover: #4e342e;
+    --on-accent: #ffffff;
+    --accent-warm: #8a7066;
+    --accent-gold: #93807a;
+    --accent-cream: #f5ebe0;
+    --accent-highlight: #c4943a;
+
+    /* 深色方塊 */
+    --emph-bg: #4e342e;
+    --emph-bg-soft: #5d4037;
+    --on-emph: #fffaf3;
+    --on-emph-accent: #e9cb9f;
+
+    /* 實心小元件 */
+    --solid-bg: #4e342e;
+    --solid-bg-hover: #5d4037;
+    --on-solid: #fffaf3;
+
+    /* 品牌次色（焦糖棕） */
+    --brand-secondary: #8b5a2b;
+    --brand-secondary-dark: #6f421e;
+    --brand-secondary-text: #5c4033;
+    --on-brand-secondary: #fffaf3;
+    --focus-ring: #8b5a2b;
+    --highlight: #e0a43a;
+
+    /* 地圖圖釘 */
+    --pin-ring: #fffaf3;
+    --map-point-muted: #a1887f;
+
+    /* 照片上的字 */
+    --photo-scrim: #1c110a;
+    --on-photo: #fffaf3;
+    --on-photo-accent: #f6dcb4;
+    --star-on-photo: #f4c56a;
+    --open-on-photo: #a5e3a9;
+
+    /* 評分 / 互動 */
+    --star: #e0a43a;
+    --star-empty: #d9c9b4;
+    --color-like: #c0392b;
+    --stamp-ink: #8b2e1f;
+    --stamp-gold: #b8860b;
+
+    /* 狀態色（文字/圖示用）與淡底（Toast、徽章用） */
+    --color-success: #2e7d32;
+    --color-warning: #b26a00;
+    --color-error: #d32f2f;
+    --color-info: #0277bd;
+    --on-error: #ffffff;
+    --success-bg: #f0fdf4;
+    --success-border: #22c55e;
+    --success-fg: #166534;
+    --error-bg: #fef2f2;
+    --error-border: #ef4444;
+    --error-fg: #991b1b;
+    --info-bg: #f0f9ff;
+    --info-border: #0ea5e9;
+    --info-fg: #075985;
+    --warning-bg: #fff3e0;
+    --warning-fg: #9a4a00;
+
+    /* 陰影 / 遮罩 */
+    --shadow-color: #2b1b08;
+    --scrim: rgb(43 27 8 / 0.4);
+}
+
+/* ---------- 深夜咖啡：深焙咖啡豆底 + 琥珀焦糖點綴 ---------- */
+:root[data-theme="night"] {
+    color-scheme: dark;
+
+    --bg-main: #16100c;
+    --bg-sidebar: #241a14;
+    --bg-card: #231a14;
+    --bg-subtle: #1c1511;
+    --surface: #261c16;
+    --surface-hover: #31251d;
+    --surface-soft: #2a1f18;
+    --surface-alt: #2a1f18;
+    --row-hover: #2c2119;
+    --latte-surface: #1e1612;
+    --surface-sunken: #1e1612;
+    --surface-sunken-strong: #2a1f18;
+    --tile-placeholder: #2e231c;
+    --msg-user: #3b2b20;
+    --paper: #241b15;
+    --border-color: #3a2c22;
+    --divider: #2f241c;
+
+    --text-main: #f0e2d0;
+    --text-light: #c4aa8f;
+    --text-placeholder: #9a836e;
+    --hover-color: #5c4636;
+
+    --accent-color: #e8b679;
+    --accent-hover: #f2c892;
+    --on-accent: #1a110a;
+    --accent-warm: #c48f5a;
+    --accent-gold: #b8935f;
+    --accent-cream: #2e2219;
+    --accent-highlight: #d9a54a;
+
+    --emph-bg: #2b1f18;
+    --emph-bg-soft: #36281f;
+    --on-emph: #f6e8d6;
+    --on-emph-accent: #e8b679;
+
+    --solid-bg: #e0ab6c;
+    --solid-bg-hover: #ebbb80;
+    --on-solid: #1a110a;
+
+    --brand-secondary: #d49a5a;
+    --brand-secondary-dark: #ebb87e;
+    --brand-secondary-text: #e6c7a3;
+    --on-brand-secondary: #1a110a;
+    --focus-ring: #e8b679;
+    --highlight: #e8b04a;
+
+    --pin-ring: #1a110a;
+    --map-point-muted: #7a6555;
+
+    --photo-scrim: #0f0905;
+    --on-photo: #fbefe0;
+    --on-photo-accent: #f3d2a2;
+    --star-on-photo: #f4c56a;
+    --open-on-photo: #a5e3a9;
+
+    --star: #e8b04a;
+    --star-empty: #4a3a2e;
+    --color-like: #ff8a7a;
+    --stamp-ink: #e07a62;
+    --stamp-gold: #e3b552;
+
+    --color-success: #7bd88a;
+    --color-warning: #f0b45a;
+    --color-error: #f2776c;
+    --color-info: #72bdf2;
+    --on-error: #1a110a;
+    --success-bg: #1b2a1d;
+    --success-border: #4caf50;
+    --success-fg: #a8e4b0;
+    --error-bg: #321a18;
+    --error-border: #ef5350;
+    --error-fg: #f8b4ac;
+    --info-bg: #15232e;
+    --info-border: #3aa7e6;
+    --info-fg: #a9d6f6;
+    --warning-bg: #33240f;
+    --warning-fg: #f5c97f;
+
+    --shadow-color: #000000;
+    --scrim: rgb(0 0 0 / 0.6);
+}
+
+/* ---------- 極簡白：淺灰底、白色面板、黑色重點 ---------- */
+:root[data-theme="minimal-light"] {
+    color-scheme: light;
+
+    --bg-main: #f2f2f2;
+    --bg-sidebar: #e6e6e6;
+    --bg-card: #ffffff;
+    --bg-subtle: #f7f7f7;
+    --surface: #ffffff;
+    --surface-hover: #f0f0f0;
+    --surface-soft: #ffffff;
+    --surface-alt: #f7f7f7;
+    --row-hover: #fafafa;
+    --latte-surface: #ffffff;
+    --surface-sunken: #fafafa;
+    --surface-sunken-strong: #ededed;
+    --tile-placeholder: #e2e2e2;
+    --msg-user: #ededed;
+    --paper: #ffffff;
+    --border-color: #e5e5e5;
+    --divider: #efefef;
+
+    --text-main: #171717;
+    --text-light: #525252;
+    --text-placeholder: #737373;
+    --hover-color: #bdbdbd;
+
+    --accent-color: #171717;
+    --accent-hover: #3f3f3f;
+    --on-accent: #ffffff;
+    --accent-warm: #525252;
+    --accent-gold: #6b6b6b;
+    --accent-cream: #f2f2f2;
+    --accent-highlight: #8a8a8a;
+
+    --emph-bg: #171717;
+    --emph-bg-soft: #2a2a2a;
+    --on-emph: #fafafa;
+    --on-emph-accent: #c7c7c7;
+
+    --solid-bg: #171717;
+    --solid-bg-hover: #333333;
+    --on-solid: #ffffff;
+
+    --brand-secondary: #404040;
+    --brand-secondary-dark: #171717;
+    --brand-secondary-text: #262626;
+    --on-brand-secondary: #ffffff;
+    --focus-ring: #171717;
+    --highlight: #171717;
+
+    --pin-ring: #ffffff;
+    --map-point-muted: #a3a3a3;
+
+    --photo-scrim: #000000;
+    --on-photo: #ffffff;
+    --on-photo-accent: #e5e5e5;
+    --star-on-photo: #ffffff;
+    --open-on-photo: #bbf7d0;
+
+    --star: #171717;
+    --star-empty: #d4d4d4;
+    --color-like: #dc2626;
+    --stamp-ink: #b91c1c;
+    --stamp-gold: #a16207;
+
+    --color-success: #15803d;
+    --color-warning: #b45309;
+    --color-error: #dc2626;
+    --color-info: #0369a1;
+    --on-error: #ffffff;
+    --success-bg: #f0fdf4;
+    --success-border: #22c55e;
+    --success-fg: #166534;
+    --error-bg: #fef2f2;
+    --error-border: #ef4444;
+    --error-fg: #991b1b;
+    --info-bg: #f0f9ff;
+    --info-border: #0ea5e9;
+    --info-fg: #075985;
+    --warning-bg: #fffbeb;
+    --warning-fg: #92400e;
+
+    --shadow-color: #000000;
+    --scrim: rgb(0 0 0 / 0.4);
+}
+
+/* ---------- 極簡黑：純黑底、深灰面板、白色重點 ---------- */
+:root[data-theme="minimal-dark"] {
+    color-scheme: dark;
+
+    --bg-main: #0a0a0a;
+    --bg-sidebar: #1c1c1c;
+    --bg-card: #161616;
+    --bg-subtle: #111111;
+    --surface: #171717;
+    --surface-hover: #222222;
+    --surface-soft: #1a1a1a;
+    --surface-alt: #1c1c1c;
+    --row-hover: #1c1c1c;
+    --latte-surface: #121212;
+    --surface-sunken: #111111;
+    --surface-sunken-strong: #1c1c1c;
+    --tile-placeholder: #222222;
+    --msg-user: #262626;
+    --paper: #141414;
+    --border-color: #2a2a2a;
+    --divider: #222222;
+
+    --text-main: #f5f5f5;
+    --text-light: #a3a3a3;
+    --text-placeholder: #8a8a8a;
+    --hover-color: #4a4a4a;
+
+    --accent-color: #fafafa;
+    --accent-hover: #d4d4d4;
+    --on-accent: #0a0a0a;
+    --accent-warm: #bdbdbd;
+    --accent-gold: #8f8f8f;
+    --accent-cream: #1f1f1f;
+    --accent-highlight: #8a8a8a;
+
+    --emph-bg: #1c1c1c;
+    --emph-bg-soft: #262626;
+    --on-emph: #fafafa;
+    --on-emph-accent: #a3a3a3;
+
+    --solid-bg: #fafafa;
+    --solid-bg-hover: #e0e0e0;
+    --on-solid: #0a0a0a;
+
+    --brand-secondary: #d4d4d4;
+    --brand-secondary-dark: #ffffff;
+    --brand-secondary-text: #e5e5e5;
+    --on-brand-secondary: #0a0a0a;
+    --focus-ring: #fafafa;
+    --highlight: #fafafa;
+
+    --pin-ring: #0a0a0a;
+    --map-point-muted: #5c5c5c;
+
+    --photo-scrim: #000000;
+    --on-photo: #ffffff;
+    --on-photo-accent: #e5e5e5;
+    --star-on-photo: #ffffff;
+    --open-on-photo: #bbf7d0;
+
+    --star: #fafafa;
+    --star-empty: #404040;
+    --color-like: #f87171;
+    --stamp-ink: #f87171;
+    --stamp-gold: #facc15;
+
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+    --color-info: #60a5fa;
+    --on-error: #0a0a0a;
+    --success-bg: #0f2417;
+    --success-border: #22c55e;
+    --success-fg: #86efac;
+    --error-bg: #2a1212;
+    --error-border: #ef4444;
+    --error-fg: #fca5a5;
+    --info-bg: #0c1f33;
+    --info-border: #3b82f6;
+    --info-fg: #93c5fd;
+    --warning-bg: #2a1d08;
+    --warning-fg: #fcd34d;
+
+    --shadow-color: #000000;
+    --scrim: rgb(0 0 0 / 0.65);
+}
+
+/* ---------- 深色主題共用：第三方元件（MapLibre 控制鈕）沒有 token，個別調整 ---------- */
+:root[data-theme="night"] .maplibregl-ctrl-group,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl-group {
+    background: var(--surface);
+}
+
+:root[data-theme="night"] .maplibregl-ctrl-group button + button,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl-group button + button {
+    border-top-color: var(--border-color);
+}
+
+:root[data-theme="night"] .maplibregl-ctrl button .maplibregl-ctrl-icon,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl button .maplibregl-ctrl-icon {
+    filter: invert(1) brightness(0.9);
+}
+
+:root[data-theme="night"] .maplibregl-ctrl-attrib,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl-attrib {
+    background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+    color: var(--text-light);
+}
+
+:root[data-theme="night"] .maplibregl-ctrl-attrib a,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl-attrib a {
+    color: var(--text-light);
+}
+
+:root[data-theme="night"] .maplibregl-ctrl-attrib-button,
+:root[data-theme="minimal-dark"] .maplibregl-ctrl-attrib-button {
+    filter: invert(1);
+}

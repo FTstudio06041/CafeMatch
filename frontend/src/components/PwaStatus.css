@@ -19,17 +19,17 @@
     gap: var(--space-3);
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-2xl);
-    background: var(--text-main);
-    color: var(--bg-white);
+    background: var(--solid-bg);
+    color: var(--on-solid);
     font-size: var(--text-sm);
-    box-shadow: 0 6px 20px rgba(67, 42, 0, 0.25);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--shadow-color) 25%, transparent);
 }
 
 .pwa-status-item button {
     flex-shrink: 0;
     min-height: 32px;
     padding: 0 var(--space-3);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid color-mix(in srgb, var(--on-solid) 50%, transparent);
     border-radius: var(--radius-full);
     background: transparent;
     color: inherit;
@@ -38,8 +38,8 @@
 }
 
 .pwa-status-item button.pwa-status-primary {
-    border-color: var(--bg-white);
-    background: var(--bg-white);
-    color: var(--text-main);
+    border-color: var(--on-solid);
+    background: var(--on-solid);
+    color: var(--solid-bg);
     font-weight: 700;
 }

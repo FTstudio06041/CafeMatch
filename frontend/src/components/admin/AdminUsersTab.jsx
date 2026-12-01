@@ -90,7 +90,7 @@ export default function AdminUsersTab() {
             </thead>
             <tbody>
               {filteredUsers.length === 0 ? (
-                <tr><td colSpan="2" style={{textAlign:'center',padding:'40px',color:'#999'}}>無匹配結果</td></tr>
+                <tr><td colSpan="2" style={{textAlign:'center',padding:'40px',color:'var(--text-light)'}}>無匹配結果</td></tr>
               ) : filteredUsers.map(u => (
                 <tr key={u.id} onClick={() => setSelectedUser(u)} style={{cursor: 'pointer'}}>
                   <td style={{fontWeight:600}}>{u.name}</td>

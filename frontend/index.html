@@ -10,6 +10,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="啡你莫屬 (CafeMatch) 是一個幫助您透過人格測驗與探索系統，找到最適合自己風格咖啡廳的平台。" />
     <meta name="theme-color" content="#d5bea4" />
+    <script>
+      // 主題：在第一次繪製前就套上使用者選過的主題，避免先閃一下經典咖啡。
+      // 這段無法 import 模組，id 與網址列顏色要和 src/theme/themes.js 保持一致。
+      (function () {
+        var colors = { classic: '#d5bea4', night: '#16100c', 'minimal-light': '#f2f2f2', 'minimal-dark': '#0a0a0a' };
+        var theme = 'classic';
+        try {
+          var saved = localStorage.getItem('cafematch-theme');
+          if (Object.prototype.hasOwnProperty.call(colors, saved)) theme = saved;
+        } catch (e) { /* 無痕模式等情況讀不到就用預設 */ }
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[theme]);
+      })();
+    </script>
     <!-- iOS「加入主畫面」用的圖示與名稱（manifest 由 vite-plugin-pwa 注入） -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="啡你莫屬" />

@@ -2,33 +2,12 @@
    Global CSS Variables / Design Tokens
    —— 全域設計 token 單一來源。新程式碼一律引用這裡的
       語意變數，不要再手寫魔術數字或重複的 hex。
+      顏色會隨主題切換，全部定義在 themes.css；這裡只放不隨主題變的 token。
    ========================================= */
 :root {
-    /* ---- 表面 / 背景 ---- */
-    --bg-main: #ddccb9;
-    --bg-sidebar: #d6c2a5;
-    --bg-card: #FFFFFF;
-    --bg-white: #FFFFFF;
-    --card: var(--bg-card);      /* 中性卡片/浮層表面（Toast、彈窗內容） */
-
-    /* ---- 文字 / 品牌色 ---- */
-    --accent-color: #432a00;
-    --text-main: #4E342E;        /* 主要文字（最深） */
-    /* 對比修正：舊值 #795548 疊在 --bg-main / --bg-sidebar 上僅約 4.0:1，
-       未達 WCAG AA 內文標準；改為 #6b4736 後兩種底色皆 ≥ 4.5:1。 */
-    --text-light: #6b4736;       /* 次要/輔助文字（保留舊名以相容既有引用） */
+    /* ---- 顏色別名（實際色值在 themes.css）---- */
+    --card: var(--bg-card);          /* 中性卡片/浮層表面（Toast、彈窗內容） */
     --text-muted: var(--text-light); /* 語意別名：更弱的說明文字 */
-    --hover-color: #b5a191;
-    /* 品牌次色（焦糖棕，用於公告 / bug 回報 / 社群強調） */
-    --brand-secondary: #8b5a2b;
-    --brand-secondary-dark: #6f421e;
-    --brand-secondary-text: #5c4033;
-
-    /* ---- 狀態語意色（皆為淺底可讀）---- */
-    --color-success: #2e7d32;
-    --color-warning: #b26a00;
-    --color-error:   #d32f2f;
-    --color-info:    #0277bd;
 
     /* ---- 間距級距（4 / 8pt 節奏）---- */
     --space-1: 4px;
@@ -63,9 +42,9 @@
     --leading-relaxed: 1.7;
 
     /* ---- 陰影級距（品牌棕調）---- */
-    --shadow-sm: 0 1px 3px rgba(43, 27, 8, 0.08);
-    --shadow-md: 0 4px 12px rgba(43, 27, 8, 0.12);
-    --shadow-lg: 0 20px 40px rgba(43, 27, 8, 0.15);
+    --shadow-sm: 0 1px 3px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+    --shadow-md: 0 4px 12px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    --shadow-lg: 0 20px 40px color-mix(in srgb, var(--shadow-color) 15%, transparent);
 
     /* ---- 字型 ---- */
     --font-sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;

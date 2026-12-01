@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Coffee } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import UserMenu from './UserMenu';
+import ThemePicker from './ThemePicker';
 import { navigateWithTransition } from '../../utils/viewTransition';
 
 const PAGES = [
@@ -73,6 +74,7 @@ export default function TopNav({ onOpenAccount, onOpenBugReport }) {
       </Link>
 
       <div className="topnav-right">
+        <ThemePicker />
         <PageSwitch />
         {user ? (
           <UserMenu user={user} onOpenAccount={onOpenAccount} onOpenBugReport={onOpenBugReport} />

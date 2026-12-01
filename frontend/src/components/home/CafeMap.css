@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     height: 100%;
-    background-color: #efe5d8;
+    background-color: var(--surface-sunken);
 }
 
 .cafe-map-canvas {
@@ -32,7 +32,7 @@
     cursor: pointer;
     display: flex;
     justify-content: center;
-    filter: drop-shadow(0 4px 6px rgba(43, 27, 8, 0.35));
+    filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--shadow-color) 35%, transparent));
     transition: transform 0.18s ease;
     transform-origin: 50% 100%;
 }
@@ -43,8 +43,8 @@
     margin-top: 2px;
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
-    background: var(--brand-secondary, #8b5a2b);
-    border: 3px solid #fffaf3;
+    background: var(--brand-secondary);
+    border: 3px solid var(--pin-ring);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -54,7 +54,7 @@
 /* 水滴形狀轉了 -45 度，數字要轉回來才會正立 */
 .map-pin-num {
     transform: rotate(45deg);
-    color: #fffaf3;
+    color: var(--on-brand-secondary);
     font-weight: 900;
     font-size: 15px;
     line-height: 1;
@@ -66,32 +66,38 @@
 }
 
 .map-pin.active .map-pin-head {
-    background: var(--espresso, #4e342e);
+    background: var(--solid-bg);
 }
 
 /* 開著詳情的那家（不是推薦）：深咖啡色、咖啡杯符號 */
 .map-pin.focus .map-pin-head {
-    background: var(--espresso, #4e342e);
+    background: var(--solid-bg);
 }
 
 .map-pin.focus .map-pin-num {
     display: flex;
 }
 
+/* 換成實心深色底時，數字 / 咖啡杯跟著換成對應的前景色（深色主題下實心底是淺色） */
+.map-pin.active .map-pin-num,
+.map-pin.focus .map-pin-num {
+    color: var(--on-solid);
+}
+
 /* hover 店名提示 */
 .map-tip .maplibregl-popup-content {
     padding: 6px 12px;
     border-radius: var(--radius-full);
-    background: var(--espresso, #4e342e);
-    color: #fffaf3;
+    background: var(--solid-bg);
+    color: var(--on-solid);
     font-weight: 700;
     font-size: 0.85rem;
     box-shadow: var(--shadow-md);
 }
 
 .map-tip .maplibregl-popup-tip {
-    border-top-color: var(--espresso, #4e342e) !important;
-    border-bottom-color: var(--espresso, #4e342e) !important;
+    border-top-color: var(--solid-bg) !important;
+    border-bottom-color: var(--solid-bg) !important;
 }
 
 .cafe-map .maplibregl-ctrl-group {
