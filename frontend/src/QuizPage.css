@@ -5,11 +5,13 @@
 .quiz-page-container {
     animation: quizPageEnter 0.6s ease-out both;
 
-    /* 填滿版面主區域，讓 .quiz-content 的 flex:1 與捲動正常運作 */
+    /* 填滿版面主區域，讓 .quiz-content 的 flex:1 與捲動正常運作。
+       外層 .app-main 是一般區塊（不是 flex），flex: 1 在那裡無效，
+       要靠 min-height: 100% 才會撐到畫面底部，否則介紹頁下方會露出一塊空白。 */
     flex: 1;
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-height: 100%;
 
     /* 測驗用色票（--accent-warm / --accent-gold / --accent-cream 在 themes.css） */
     --glass-bg: color-mix(in srgb, var(--surface) 55%, transparent);
@@ -170,21 +172,27 @@
 /* =============================================
    介紹頁（MBTI 風格 — 上深下淺雙色佈局）
    ============================================= */
+/* 撐滿測驗頁的可用高度：父層 .quiz-content 是捲動用的 flex 容器，
+   min-height: 100% 在這裡不會生效（下方會露出一塊頁面底色），改用 flex 撐開。
+   畫面比內容高時，多出的高度由上下兩塊平分 → 標題、卡片、按鈕整組垂直置中；
+   畫面比內容矮時照常捲動。 */
 .intro-view {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     width: 100%;
-    min-height: 100%;
     animation: fadeSlideIn 0.5s ease;
 }
 
-/* 上半部：深色區域 */
+/* 上半部：深色區域（內容貼齊底部，多出的空間留在標題上方） */
 .intro-upper {
+    flex: 1 0 auto;
     width: 100%;
     background: var(--bg-main);
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-end;
     padding: 56px 50px 0;
     position: relative;
     padding-bottom: 150px;  /* 為波浪留空間 */
@@ -203,15 +211,16 @@
     fill: var(--bg-sidebar);
 }
 
-/* 下半部：淺色區域 */
+/* 下半部：和波浪同色，一路延伸到畫面底部（內容貼齊頂部，多出的空間留在按鈕下方） */
 .intro-lower {
     width: 100%;
     background: var(--bg-sidebar);
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
     padding: 0 48px 56px;
-    flex: 1;
+    flex: 1 0 auto;
 }
 
 
