@@ -786,7 +786,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap);
-    padding-bottom: 104px; /* 底部留給浮動輸入列 */
+    padding-bottom: calc(104px + var(--inset-bottom)); /* 底部留給浮動輸入列 */
 }
 
 .home.stacked .home-main {
@@ -831,10 +831,11 @@
 /* 手機／平板的全螢幕對話 */
 .home-chat-sheet {
     position: fixed;
-    inset: var(--topnav-height) 0 0 0;
+    inset: calc(var(--topnav-height) + var(--inset-top)) 0 0 0;
     z-index: var(--z-drawer);
     display: flex;
-    padding: var(--space-2);
+    padding: var(--space-2) calc(var(--space-2) + var(--inset-right))
+             calc(var(--space-2) + var(--inset-bottom)) calc(var(--space-2) + var(--inset-left));
     background: var(--bg-main);
 }
 

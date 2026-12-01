@@ -9,6 +9,14 @@
     --card: var(--bg-card);          /* 中性卡片/浮層表面（Toast、彈窗內容） */
     --text-muted: var(--text-light); /* 語意別名：更弱的說明文字 */
 
+    /* ---- 螢幕安全區（瀏海、狀態列、iPhone 底部橫條）----
+       index.html 設了 viewport-fit=cover，畫面會鋪滿整個螢幕，
+       貼著上下左右邊緣的元素都要自己讓開這些距離。 */
+    --inset-top: env(safe-area-inset-top, 0px);
+    --inset-bottom: env(safe-area-inset-bottom, 0px);
+    --inset-left: env(safe-area-inset-left, 0px);
+    --inset-right: env(safe-area-inset-right, 0px);
+
     /* ---- 間距級距（4 / 8pt 節奏）---- */
     --space-1: 4px;
     --space-2: 8px;
@@ -67,4 +75,12 @@
     --z-modal: 1200;        /* 對話框 / Modal */
     --z-toast: 1300;        /* Toast 通知 */
     --z-announcement: 1400; /* 全域公告（最上層阻斷） */
+}
+
+/* 裝成 App 的手機／平板：沒有瀏覽器的網址列與工具列墊著，上下再多內收一點 */
+@media (display-mode: standalone) and (max-width: 1099px) {
+    :root {
+        --inset-top: calc(env(safe-area-inset-top, 0px) + 8px);
+        --inset-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    }
 }

@@ -1,7 +1,7 @@
 /* 提示條：浮在導覽列下方置中，不擋底部的對話輸入列 */
 .pwa-status {
     position: fixed;
-    top: calc(var(--topnav-height, 64px) + var(--space-2));
+    top: calc(var(--topnav-height, 64px) + var(--inset-top) + var(--space-2));
     left: 50%;
     transform: translateX(-50%);
     z-index: var(--z-toast);
