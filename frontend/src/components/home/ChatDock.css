@@ -671,20 +671,23 @@
 }
 
 /* ---------- 手機／平板：浮在底部的輸入列 ---------- */
-/* 全寬毛玻璃帶：從畫面底部一路墊到輸入框上方，上緣漸層淡出，不會切出一條硬邊 */
+/* 全寬毛玻璃帶：從畫面底部一路墊到輸入框上方。
+   上緣是明確的界線（一條細線＋內側一道淡淡的亮邊），一眼就看得出底部是一塊獨立的輸入區 */
 .chat-bar-backdrop {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    height: calc(92px + var(--inset-bottom));
+    height: calc(80px + var(--inset-bottom));
     z-index: var(--z-header);
     pointer-events: none;
-    background: color-mix(in srgb, var(--bg-main) 55%, transparent);
+    background: color-mix(in srgb, var(--bg-main) 62%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--text-main) 14%, transparent);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--surface) 22%, transparent),
+        0 -6px 16px color-mix(in srgb, var(--shadow-color) 8%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
-    -webkit-mask-image: linear-gradient(to top, #000 72%, transparent);
-    mask-image: linear-gradient(to top, #000 72%, transparent);
 }
 
 /* 不支援毛玻璃的瀏覽器：改用較不透明的底色，至少能壓住底下的內容 */
