@@ -8,6 +8,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { resumeQuizConsultation, takeQueuedQuizConsultation } from '../utils/quizHandoff';
 import { canAnimateTransitions, runViewTransition } from '../utils/viewTransition';
 import CafeRail from '../components/home/CafeRail';
+import CafeList from '../components/home/CafeList';
 import MapToolbar from '../components/home/MapToolbar';
 import QuizEntryCard from '../components/home/QuizEntryCard';
 import MyCafeRecord from '../components/home/MyCafeRecord';
@@ -20,6 +21,16 @@ const CafeMap = lazy(() => import('../components/home/CafeMap'));
 
 // 這個寬度以上，AI 對話常駐在左欄（草圖第二版）；以下改成浮動輸入列＋全螢幕對話
 const DOCKED_CHAT_QUERY = '(min-width: 1100px)';
+
+// 地圖區塊顯示地圖還是店家列表：記在這台裝置，下次打開沿用
+const MAP_VIEW_KEY = 'cafematch-map-view';
+function readMapView() {
+  try {
+    return localStorage.getItem(MAP_VIEW_KEY) === 'list' ? 'list' : 'map';
+  } catch {
+    return 'map';
+  }
+}
 
 function filterCafes(cafes, filter, keepIds) {
   if (filter === 'all') return cafes;
@@ -58,6 +69,11 @@ export default function HomePage() {
   const [hoveredId, setHoveredId] = useState(null);
   const [sheetOpen, setSheetOpen] = useState(false); // 只有手機／平板的全螢幕對話會用到
   const [filter, setFilter] = useState('all');
+  const [mapView, setMapViewState] = useState(readMapView);
+  const setMapView = useCallback((view) => {
+    setMapViewState(view);
+    try { localStorage.setItem(MAP_VIEW_KEY, view); } catch { /* 存不了就只在這次有效 */ }
+  }, []);
   const [isDebugMode, setIsDebugMode] = useState(false);
   // 已經介紹過、或使用者說「不用了」的店，不再重複邀請
   const [introHandled, setIntroHandled] = useState(() => new Set());
@@ -135,6 +151,8 @@ export default function HomePage() {
   const selectCafe = changeSelection;
   const closeDetail = useCallback(() => changeSelection(null), [changeSelection]);
   const selectedCafe = selectedId != null ? byId.get(selectedId) : null;
+  // 打開店家時一律顯示地圖（飛到那家店）；關掉後回到使用者選的模式
+  const showList = mapView === 'list' && !selectedCafe;
 
   // 全螢幕對話只存在於單欄模式；桌機的對話欄本來就開著，不必（也不該）標成打開，
   // 否則之後視窗變窄會突然整片蓋上來
@@ -179,18 +197,44 @@ export default function HomePage() {
       )}
 
       <div className={`home-main ${selectedCafe ? 'focus' : ''}`}>
-        <section className="home-map-card" aria-label="咖啡廳地圖">
-          <Suspense fallback={<div className="home-map-loading">地圖載入中…</div>}>
-            <CafeMap
+        <section
+          className={`home-map-card ${showList ? 'list-mode' : ''}`}
+          aria-label={showList ? '咖啡廳列表' : '咖啡廳地圖'}
+        >
+          {/* 列表模式時地圖仍保持掛載（只是藏起來），切回來不必重新載入、也停在原本的位置 */}
+          <div className="home-map-layer" inert={showList}>
+            <Suspense fallback={<div className="home-map-loading">地圖載入中…</div>}>
+              <CafeMap
+                cafes={mapCafes}
+                recommendedIds={aiRecommended}
+                selectedId={selectedId}
+                hoveredId={hoveredId}
+                onSelect={selectCafe}
+                onHover={setHoveredId}
+              />
+            </Suspense>
+          </div>
+          <MapToolbar
+            cafes={cafes}
+            filter={filter}
+            onFilter={setFilter}
+            onPick={selectCafe}
+            user={user}
+            // 打開店家時地圖區塊只剩約三成高、用來看那家店的位置，不提供切換
+            view={showList ? 'list' : 'map'}
+            onViewChange={selectedCafe ? undefined : setMapView}
+          />
+          {/* 打開店家期間列表只藏起來、不卸載：按返回時還停在原本捲到的位置 */}
+          {mapView === 'list' && (
+            <CafeList
+              hidden={!showList}
               cafes={mapCafes}
               recommendedIds={aiRecommended}
-              selectedId={selectedId}
-              hoveredId={hoveredId}
+              isLoading={isLoading}
               onSelect={selectCafe}
               onHover={setHoveredId}
             />
-          </Suspense>
-          <MapToolbar cafes={cafes} filter={filter} onFilter={setFilter} onPick={selectCafe} user={user} />
+          )}
         </section>
 
         {selectedCafe ? (

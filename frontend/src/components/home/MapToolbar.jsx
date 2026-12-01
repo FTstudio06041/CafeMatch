@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { List, Map as MapIcon, Search, X } from 'lucide-react';
 
 const FILTERS = [
   { key: 'all', label: '全部' },
@@ -14,8 +14,13 @@ function matches(cafe, q) {
     || (cafe.tag_list || []).some((t) => t.toLowerCase().includes(q));
 }
 
-/** 地圖左上角：找店（名稱、地址、特色標籤）＋篩選 */
-export default function MapToolbar({ cafes, filter, onFilter, onPick, user }) {
+const VIEWS = [
+  { key: 'map', label: '地圖', Icon: MapIcon },
+  { key: 'list', label: '列表', Icon: List },
+];
+
+/** 地圖區塊上方：找店（名稱、地址、特色標籤）＋篩選＋地圖／列表切換 */
+export default function MapToolbar({ cafes, filter, onFilter, onPick, user, view, onViewChange }) {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const listId = useId();
@@ -87,6 +92,26 @@ export default function MapToolbar({ cafes, filter, onFilter, onPick, user }) {
           </button>
         ))}
       </div>
+
+      {onViewChange && (
+        <div className="map-view-toggle" role="group" aria-label="切換地圖或店家列表">
+          {VIEWS.map(({ key, label, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              className={view === key ? 'active' : ''}
+              aria-pressed={view === key}
+              onClick={() => onViewChange(key)}
+              aria-label={label}
+              title={label}
+            >
+              <Icon size={16} aria-hidden="true" />
+              {/* 手機上只留圖示，文字由 aria-label 提供 */}
+              <span className="map-view-label" aria-hidden="true">{label}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,264 @@
+/* =========================================
+   地圖區塊的「列表模式」：一家一列的店家簡介
+   顏色全部用 themes.css 的 token，四套主題都適用
+   ========================================= */
+.cafe-list-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--space-3) var(--space-3);
+}
+
+.cafe-list-summary {
+    margin: 0 0 var(--space-2);
+    padding: 0 var(--space-1);
+    color: var(--text-light);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+.cafe-list-empty {
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.cafe-list {
+    list-style: none;
+    display: grid;
+    /* 欄寬至少 400px：連結（地圖、社群、電話）才排得進一行，卡片不會被撐高 */
+    grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+    gap: var(--space-2);
+    align-content: start;
+}
+
+.cafe-list-item {
+    display: flex;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s;
+}
+
+.cafe-list-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.cafe-list-item.skeleton {
+    height: 104px;
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--text-main) 6%, transparent),
+        color-mix(in srgb, var(--text-main) 12%, transparent),
+        color-mix(in srgb, var(--text-main) 6%, transparent));
+    background-size: 200% 100%;
+    animation: cafeListShimmer 1.4s ease-in-out infinite;
+    box-shadow: none;
+}
+
+@keyframes cafeListShimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+/* 照片：固定大小的正方形，避免載入時版面跳動 */
+.cafe-list-photo {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--tile-placeholder);
+    cursor: pointer;
+}
+
+.cafe-list-photo .cafe-photo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cafe-list-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cafe-list-item:hover .cafe-list-photo img {
+    transform: scale(1.05);
+}
+
+.cafe-list-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+}
+
+.cafe-list-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.cafe-list-name {
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cafe-list-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cafe-list-badge {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--brand-secondary);
+    color: var(--on-brand-secondary);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.cafe-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--space-3);
+    color: var(--text-light);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.cafe-list-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--text-main) 9%, transparent);
+    color: var(--text-light);
+    font-weight: 800;
+}
+
+/* 營業狀態不只靠顏色：前面的圓點＋文字本身 */
+.cafe-list-open::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.cafe-list-open.open {
+    background: color-mix(in srgb, var(--color-success) 12%, transparent);
+    color: var(--color-success);
+}
+
+.cafe-list-hours,
+.cafe-list-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.cafe-list-rating svg {
+    color: var(--star);
+}
+
+.cafe-list-count {
+    font-weight: 500;
+}
+
+.cafe-list-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cafe-list-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--text-main) 14%, transparent);
+    color: var(--text-main);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cafe-list-links a:hover {
+    background: color-mix(in srgb, var(--text-main) 7%, transparent);
+    border-color: color-mix(in srgb, var(--text-main) 24%, transparent);
+}
+
+/* 觸控裝置：連結放大到 44px 好點 */
+@media (pointer: coarse) {
+    .cafe-list-links a {
+        min-height: 44px;
+        padding: 0 12px;
+    }
+}
+
+/* 手機：連結只留圖示（44px 圓鈕），每家店維持一張照片的高度，列表區才放得下好幾家。
+   連結本身有 aria-label（例如「打電話給某某：03-…」），螢幕閱讀器仍讀得到完整內容 */
+@media (max-width: 600px) {
+    .cafe-list {
+        grid-template-columns: 1fr;
+    }
+    .cafe-list-photo {
+        width: 76px;
+        height: 76px;
+    }
+    .cafe-list-links a {
+        width: 44px;
+        min-height: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+    .cafe-list-links a svg {
+        width: 18px;
+        height: 18px;
+    }
+    .cafe-list-link-text,
+    .cafe-list-link-ext {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cafe-list-item.skeleton {
+        animation: none;
+    }
+}
