@@ -41,7 +41,7 @@ export default function AdminFeedbacksTab() {
             </thead>
             <tbody>
               {feedbacks.length === 0 ? (
-                <tr><td colSpan="6" style={{textAlign:'center',padding:'40px',color:'#999'}}>尚無反饋紀錄</td></tr>
+                <tr><td colSpan="6" style={{textAlign:'center',padding:'40px',color:'var(--text-light)'}}>尚無反饋紀錄</td></tr>
               ) : feedbacks.map(f => (
                 <tr key={f.id}>
                   <td>{f.id}</td>

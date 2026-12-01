@@ -6,7 +6,7 @@
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background: rgba(43, 27, 8, 0.4);
+  background: var(--scrim);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
@@ -16,14 +16,14 @@
   animation: bugFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .bug-report-modal {
-  background: rgba(255, 253, 250, 0.88);
+  background: color-mix(in srgb, var(--surface-soft) 88%, transparent);
   backdrop-filter: blur(24px);
-  border: 1px solid rgba(139, 90, 43, 0.15);
+  border: 1px solid color-mix(in srgb, var(--brand-secondary) 15%, transparent);
   border-radius: var(--radius-2xl);
   width: 90%;
   max-width: 440px;
   padding: 28px;
-  box-shadow: 0 20px 50px rgba(43, 27, 8, 0.18);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--shadow-color) 18%, transparent);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -54,15 +54,15 @@
 .bug-report-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(139, 90, 43, 0.8);
+  color: color-mix(in srgb, var(--brand-secondary) 80%, transparent);
 }
 .bug-report-select {
   padding: 10px 14px;
-  border: 1.5px solid rgba(139, 90, 43, 0.15);
+  border: 1.5px solid color-mix(in srgb, var(--brand-secondary) 15%, transparent);
   border-radius: var(--radius-lg);
   font-size: 0.92rem;
   color: var(--brand-secondary-text);
-  background: #fffdfa;
+  background: var(--surface-soft);
   outline: none;
   cursor: pointer;
   transition: all 0.2s;
@@ -72,12 +72,12 @@
 }
 .bug-report-textarea {
   padding: 12px 14px;
-  border: 1.5px solid rgba(139, 90, 43, 0.15);
+  border: 1.5px solid color-mix(in srgb, var(--brand-secondary) 15%, transparent);
   border-radius: var(--radius-lg);
   font-size: 0.92rem;
   line-height: var(--leading-normal);
   color: var(--brand-secondary-text);
-  background: #fffdfa;
+  background: var(--surface-soft);
   outline: none;
   resize: vertical;
   font-family: inherit;
@@ -85,7 +85,7 @@
 }
 .bug-report-textarea:focus {
   border-color: var(--brand-secondary);
-  box-shadow: 0 0 8px rgba(139, 90, 43, 0.05);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--brand-secondary) 5%, transparent);
 }
 .bug-report-actions {
   display: flex;
@@ -103,21 +103,21 @@
   border: none;
 }
 .bug-report-btn.cancel {
-  background: rgba(139, 90, 43, 0.08);
+  background: color-mix(in srgb, var(--brand-secondary) 8%, transparent);
   color: var(--brand-secondary-text);
 }
 .bug-report-btn.cancel:hover {
-  background: rgba(139, 90, 43, 0.14);
+  background: color-mix(in srgb, var(--brand-secondary) 14%, transparent);
 }
 .bug-report-btn.submit {
   background: var(--brand-secondary);
-  color: #fffdfa;
-  box-shadow: 0 4px 12px rgba(139, 90, 43, 0.25);
+  color: var(--on-brand-secondary);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-secondary) 25%, transparent);
 }
 .bug-report-btn.submit:hover:not(:disabled) {
   background: var(--brand-secondary-dark);
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(139, 90, 43, 0.35);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-secondary) 35%, transparent);
 }
 .bug-report-btn.submit:disabled {
   opacity: 0.5;

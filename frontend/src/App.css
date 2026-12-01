@@ -1,6 +1,7 @@
 
 
 @import "./variables.css";
+@import "./themes.css";
 
 * {
     margin: 0;
@@ -62,7 +63,7 @@ body {
    ========================================= */
 .btn-primary {
     background: var(--accent-color);
-    color: #fff;
+    color: var(--on-accent);
     border: none;
     padding: 10px 24px;
     min-height: 44px;
@@ -72,10 +73,10 @@ body {
     transition: background-color 0.2s;
 }
 .btn-primary:hover {
-    background: var(--text-main);
+    background: var(--accent-hover);
 }
 .btn-secondary {
-    background: rgba(78, 52, 46, 0.08);
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
     color: var(--text-main);
     border: none;
     padding: 10px 24px;
@@ -86,7 +87,7 @@ body {
     transition: background-color 0.2s;
 }
 .btn-secondary:hover {
-    background: rgba(78, 52, 46, 0.14);
+    background: color-mix(in srgb, var(--text-main) 14%, transparent);
 }
 
 /* 只給螢幕閱讀器的文字 */
@@ -104,7 +105,7 @@ body {
 
 /* 鍵盤操作時看得到焦點；滑鼠點擊不出現外框 */
 :focus-visible {
-    outline: 3px solid var(--brand-secondary);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -144,6 +145,17 @@ html[data-vt="back"]::view-transition-new(root) {
     animation: vt-in-left 340ms cubic-bezier(0, 0, 0.2, 1) 60ms both;
 }
 
+/* 換主題：整頁（含導覽列）交叉淡化成新配色 */
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-old(topnav) {
+    display: block;
+    animation: vt-fade-out 260ms ease-in-out both;
+}
+html[data-vt="theme"]::view-transition-new(root),
+html[data-vt="theme"]::view-transition-new(topnav) {
+    animation: vt-fade-in 260ms ease-in-out both;
+}
+
 /* 首頁 ↔ 店家畫面：內容淡入淡出，被點的店家照片直接變形成標頭的照片 */
 html[data-vt="focus"]::view-transition-old(root) {
     animation: vt-fade-out 180ms ease-in both;
@@ -179,7 +191,7 @@ html[data-vt="focus"]::view-transition-new(root) {
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background: rgba(43, 27, 8, 0.4);
+    background: var(--scrim);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
@@ -190,14 +202,14 @@ html[data-vt="focus"]::view-transition-new(root) {
 }
 
 .announcement-global-modal {
-    background: rgba(255, 253, 250, 0.85);
+    background: color-mix(in srgb, var(--surface-soft) 85%, transparent);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(139, 90, 43, 0.15);
+    border: 1px solid color-mix(in srgb, var(--brand-secondary) 15%, transparent);
     border-radius: 24px;
     width: 90%;
     max-width: 480px;
     padding: 28px;
-    box-shadow: 0 20px 40px rgba(43, 27, 8, 0.15);
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--shadow-color) 15%, transparent);
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -237,7 +249,7 @@ html[data-vt="focus"]::view-transition-new(root) {
 }
 
 .announcement-global-body::-webkit-scrollbar-thumb {
-    background: rgba(139, 90, 43, 0.2);
+    background: color-mix(in srgb, var(--brand-secondary) 20%, transparent);
     border-radius: 10px;
 }
 
@@ -245,19 +257,19 @@ html[data-vt="focus"]::view-transition-new(root) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid rgba(139, 90, 43, 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--brand-secondary) 8%, transparent);
     padding-top: 16px;
     margin-top: 4px;
 }
 
 .announcement-global-time {
     font-size: 0.8rem;
-    color: rgba(139, 90, 43, 0.6);
+    color: color-mix(in srgb, var(--brand-secondary) 60%, transparent);
 }
 
 .announcement-global-btn {
     background: var(--brand-secondary);
-    color: #fffdfa;
+    color: var(--on-brand-secondary);
     border: none;
     padding: 10px 24px;
     border-radius: 12px;
@@ -265,13 +277,13 @@ html[data-vt="focus"]::view-transition-new(root) {
     font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 12px rgba(139, 90, 43, 0.25);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-secondary) 25%, transparent);
 }
 
 .announcement-global-btn:hover {
     background: var(--brand-secondary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(139, 90, 43, 0.35);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-secondary) 35%, transparent);
 }
 
 .announcement-global-btn:active {

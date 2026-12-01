@@ -104,7 +104,7 @@ export default function AdminAnnouncementsTab() {
             </thead>
             <tbody>
               {announcements.length === 0 ? (
-                <tr><td colSpan="4" style={{textAlign:'center',padding:'40px',color:'#999'}}>尚無發布公告紀錄</td></tr>
+                <tr><td colSpan="4" style={{textAlign:'center',padding:'40px',color:'var(--text-light)'}}>尚無發布公告紀錄</td></tr>
               ) : announcements.map(a => (
                 <tr key={a.id}>
                   <td>{a.id}</td>

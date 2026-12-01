@@ -77,7 +77,7 @@ export default function MessageBubble({ msg, idx, isTyping, isLastMessage, handl
           <>
             {safeContent && <div className="message-text">{safeContent}</div>}
             {!safeContent && role === 'ai' && (
-               <div className="message-text" style={{ color: '#aaa', fontStyle: 'italic' }}>生成中斷或無回應</div>
+               <div className="message-text" style={{ color: 'var(--text-placeholder)', fontStyle: 'italic' }}>生成中斷或無回應</div>
             )}
             {/* 推薦的店已經標在地圖上、也排進「為你推薦」，這裡只放可點的店名 */}
             {role === 'ai' && Array.isArray(msg?.cafes) && msg.cafes.length > 0 && (

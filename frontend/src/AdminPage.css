@@ -1,9 +1,10 @@
 :root {
-    /* 管理頁色票：品牌色一律別名全域 token（單一來源，見 variables.css），
-       只保留 admin 專屬的淺色頁底與邊框。 */
-    --admin-bg: #f5f0eb;                    /* admin 專屬淺色頁底 */
-    --admin-border: #e0d6cc;                /* admin 專屬邊框 */
-    --admin-card: var(--card);              /* = #FFFFFF */
+    /* 管理頁色票：一律別名全域 token（色值在 themes.css，會跟著主題切換） */
+    --admin-bg: var(--bg-subtle);
+    --admin-border: var(--border-color);
+    --admin-card: var(--card);
+    --admin-card-bg: var(--card);
+    --admin-text-secondary: var(--text-light);
     --admin-accent: var(--accent-color);
     --admin-text: var(--text-main);
     --admin-text-light: var(--text-light);  /* 對比修正後的次要文字色 */
@@ -57,13 +58,13 @@
 }
 
 .admin-tab:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--surface) 50%, transparent);
 }
 
 .admin-tab.active {
     background: var(--admin-card);
     color: var(--admin-accent);
-    box-shadow: 0 2px 8px rgba(67, 42, 0, 0.1);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-color) 10%, transparent);
 }
 
 /* --- 統計卡片 --- */
@@ -84,7 +85,7 @@
 
 .stat-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(67, 42, 0, 0.08);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 }
 
 .stat-label {
@@ -124,7 +125,7 @@
 }
 
 .admin-search-input::placeholder {
-    color: #bbb;
+    color: var(--text-placeholder);
 }
 
 /* --- 表格 --- */
@@ -141,7 +142,7 @@
 }
 
 .admin-table th {
-    background: #f9f5f0;
+    background: var(--surface-alt);
     padding: 14px 16px;
     text-align: left;
     font-size: 0.8rem;
@@ -156,7 +157,7 @@
     padding: 14px 16px;
     font-size: 0.9rem;
     color: var(--admin-text);
-    border-bottom: 1px solid #f0ebe5;
+    border-bottom: 1px solid var(--divider);
     vertical-align: middle;
 }
 
@@ -165,7 +166,7 @@
 }
 
 .admin-table tr:hover td {
-    background: #fdfbf8;
+    background: var(--row-hover);
 }
 
 /* --- 角色標籤 --- */
@@ -179,13 +180,13 @@
 }
 
 .role-badge.admin {
-    background: #fff3e0;
-    color: #e65100;
+    background: var(--warning-bg);
+    color: var(--warning-fg);
 }
 
 .role-badge.user {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--success-bg);
+    color: var(--success-fg);
 }
 
 /* --- 操作按鈕 --- */
@@ -213,38 +214,38 @@
 
 .admin-btn.primary {
     background: var(--admin-accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 .admin-btn.primary:hover {
-    background: #5a3a00;
+    background: var(--accent-hover);
 }
 
 .admin-btn.danger {
-    background: #ffebee;
+    background: var(--error-bg);
     color: var(--admin-danger);
 }
 
 .admin-btn.danger:hover {
-    background: #ffcdd2;
+    background: color-mix(in srgb, var(--color-error) 22%, transparent);
 }
 
 .admin-btn.success {
-    background: #e8f5e9;
+    background: var(--success-bg);
     color: var(--admin-success);
 }
 
 .admin-btn.success:hover {
-    background: #c8e6c9;
+    background: color-mix(in srgb, var(--color-success) 22%, transparent);
 }
 
 .admin-btn.secondary {
-    background: #f5f0eb;
+    background: var(--bg-subtle);
     color: var(--admin-text);
 }
 
 .admin-btn.secondary:hover {
-    background: #ebe4dc;
+    background: var(--border-color);
 }
 
 /* --- Log 檢視 --- */
@@ -261,7 +262,7 @@
     align-items: center;
     padding: 14px 16px;
     border-bottom: 1px solid var(--admin-border);
-    background: #f9f5f0;
+    background: var(--surface-alt);
 }
 
 .log-entry {
@@ -269,7 +270,7 @@
     grid-template-columns: 170px 100px 1fr 1.5fr;
     gap: 12px;
     padding: 12px 16px;
-    border-bottom: 1px solid #f0ebe5;
+    border-bottom: 1px solid var(--divider);
     font-size: 0.85rem;
     align-items: center;
 }
@@ -279,7 +280,7 @@
 }
 
 .log-entry:hover {
-    background: #fdfbf8;
+    background: var(--row-hover);
 }
 
 .log-time {
@@ -333,20 +334,20 @@
 }
 
 .status-dot.online {
-    background: #4caf50;
-    box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+    background: var(--color-success);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--color-success) 50%, transparent);
 }
 
 .status-dot.offline {
-    background: #f44336;
-    box-shadow: 0 0 6px rgba(244, 67, 54, 0.5);
+    background: var(--color-error);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--color-error) 50%, transparent);
 }
 
 .model-info-row {
     display: flex;
     justify-content: space-between;
     padding: 10px 0;
-    border-bottom: 1px solid #f0ebe5;
+    border-bottom: 1px solid var(--divider);
     font-size: 0.9rem;
 }
 
@@ -382,12 +383,12 @@
 
 .model-card:hover {
     border-color: var(--admin-accent);
-    box-shadow: 0 2px 8px rgba(67, 42, 0, 0.08);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 }
 
 .model-card.active {
     border-color: var(--admin-accent);
-    background: #fdf8f3;
+    background: var(--surface);
 }
 
 .model-name {
@@ -410,7 +411,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--scrim);
     backdrop-filter: blur(4px);
     z-index: var(--z-modal);
     justify-content: center;
@@ -427,7 +428,7 @@
     padding: 28px;
     width: 90%;
     max-width: 500px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 60px color-mix(in srgb, var(--shadow-color) 15%, transparent);
 }
 
 .admin-modal-title {
@@ -456,7 +457,7 @@
     border-radius: 10px;
     font-size: 0.9rem;
     color: var(--admin-text);
-    background: #fdfbf8;
+    background: var(--row-hover);
     outline: none;
     transition: border-color 0.2s;
     box-sizing: border-box;
@@ -496,7 +497,7 @@
 
 .pagination button:hover:not(:disabled) {
     background: var(--admin-accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--admin-accent);
 }
 
@@ -559,7 +560,7 @@
     font-size: 0.95rem;
     line-height: 1.6;
     color: var(--admin-text);
-    background: #fdfbf8;
+    background: var(--row-hover);
     outline: none;
     transition: all 0.25s ease;
     box-sizing: border-box;
@@ -569,8 +570,8 @@
 
 .announcement-textarea:focus {
     border-color: var(--admin-accent);
-    background: #ffffff;
-    box-shadow: 0 0 8px rgba(67, 42, 0, 0.05);
+    background: var(--bg-card);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--shadow-color) 5%, transparent);
 }
 
 /* =========================================
@@ -656,7 +657,7 @@
 
 .overview-kpi-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(67, 42, 0, 0.1);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow-color) 10%, transparent);
 }
 
 .overview-kpi-icon {
@@ -719,7 +720,21 @@
 }
 
 .overview-chart-card:hover {
-    box-shadow: 0 4px 16px rgba(67, 42, 0, 0.06);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+}
+
+/* Recharts 的格線與座標軸顏色寫在 SVG 屬性上；CSS 優先於 SVG 屬性，在這裡改成跟著主題 */
+.overview-chart-card .recharts-cartesian-grid line {
+    stroke: var(--border-color);
+}
+
+.overview-chart-card .recharts-cartesian-axis-line,
+.overview-chart-card .recharts-cartesian-axis-tick-line {
+    stroke: var(--text-light);
+}
+
+.overview-chart-card .recharts-cartesian-axis-tick-value {
+    fill: var(--text-light);
 }
 
 .overview-chart-title {
@@ -744,13 +759,13 @@
 
 /* --- Tooltip --- */
 .overview-tooltip {
-    background: rgba(255, 255, 255, 0.96);
+    background: color-mix(in srgb, var(--bg-card) 96%, transparent);
     backdrop-filter: blur(8px);
     border: 1px solid var(--admin-border);
     border-radius: 10px;
     padding: 12px 16px;
     font-size: 0.82rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 }
 
 .overview-tooltip-label {
@@ -790,7 +805,7 @@
     width: 26px;
     height: 26px;
     border-radius: 8px;
-    background: #f5f0eb;
+    background: var(--bg-subtle);
     color: var(--admin-text-light);
     font-size: 0.75rem;
     font-weight: 700;
@@ -816,7 +831,7 @@
 .overview-bar-wrapper {
     flex: 1;
     height: 8px;
-    background: #f0ebe5;
+    background: var(--divider);
     border-radius: 4px;
     overflow: hidden;
 }

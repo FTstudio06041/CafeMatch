@@ -99,7 +99,7 @@ export default function AdminCafesTab() {
             </thead>
             <tbody>
               {filteredCafes.length === 0 ? (
-                <tr><td colSpan="7" style={{textAlign:'center',padding:'40px',color:'#999'}}>無匹配結果</td></tr>
+                <tr><td colSpan="7" style={{textAlign:'center',padding:'40px',color:'var(--text-light)'}}>無匹配結果</td></tr>
               ) : filteredCafes.map(c => (
                 <tr key={c.id}>
                   <td>{c.id}</td>
@@ -107,7 +107,7 @@ export default function AdminCafesTab() {
                     {(c.image_url || c.image) ? (
                       <img src={c.image_url || c.image} alt={c.name} style={{width:'48px',height:'48px',borderRadius:'8px',objectFit:'cover'}} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                     ) : (
-                      <div style={{width:'48px',height:'48px',borderRadius:'8px',background:'#e0d6cc',display:'flex',alignItems:'center',justifyContent:'center',color:'#999',fontSize:'0.7rem'}}>無圖</div>
+                      <div style={{width:'48px',height:'48px',borderRadius:'8px',background:'var(--border-color)',display:'flex',alignItems:'center',justifyContent:'center',color:'var(--text-light)',fontSize:'0.7rem'}}>無圖</div>
                     )}
                   </td>
                   <td style={{fontWeight:600}}>{c.name}</td>

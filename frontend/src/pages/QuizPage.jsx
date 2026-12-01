@@ -294,7 +294,7 @@ export default function QuizPage() {
                 </div>
 
                 {errorMsg && (
-                  <p style={{ color: '#c0392b', marginBottom: '16px', fontSize: '0.95rem' }}>{errorMsg}</p>
+                  <p style={{ color: 'var(--color-error)', marginBottom: '16px', fontSize: '0.95rem' }}>{errorMsg}</p>
                 )}
 
                 <button className="btn-primary btn-start" onClick={handleStart}>

@@ -76,7 +76,7 @@ export default function AdminBugReportsTab() {
             </thead>
             <tbody>
               {bugReports.length === 0 ? (
-                <tr><td colSpan="6" style={{textAlign:'center',padding:'40px',color:'#999'}}>尚無未處理的 Bug 回報</td></tr>
+                <tr><td colSpan="6" style={{textAlign:'center',padding:'40px',color:'var(--text-light)'}}>尚無未處理的 Bug 回報</td></tr>
               ) : bugReports.map(r => (
                 <tr key={r.id}>
                   <td>{r.id}</td>
@@ -88,7 +88,7 @@ export default function AdminBugReportsTab() {
                   <td style={{whiteSpace:'pre-wrap',lineHeight:1.5,fontSize:'0.9rem'}}>{r.content}</td>
                   <td>
                     <div style={{fontWeight:600}}>{r.user_name}</div>
-                    <div style={{fontSize:'0.75rem',color:'#888'}}>{r.user_email}</div>
+                    <div style={{fontSize:'0.75rem',color:'var(--text-light)'}}>{r.user_email}</div>
                   </td>
                   <td>{r.created_at}</td>
                   <td>

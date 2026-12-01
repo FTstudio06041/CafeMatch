@@ -3,9 +3,7 @@
    桌機：左欄常駐的對話面板；手機／平板：浮動輸入列 + 全螢幕面板
    訊息、進度列、快速選項的樣式沿用原本聊天頁（ChatPage.css）
    ========================================= */
-:root {
-    --msg-user: #e4d3c3;
-}
+/* 使用者訊息泡泡色 --msg-user 在 themes.css */
 
 /* ---------- 對話面板 ---------- */
 .chat-panel {
@@ -14,7 +12,7 @@
     min-height: 0;
     background-color: var(--latte-surface);
     border-radius: var(--block-radius, 28px);
-    box-shadow: 0 10px 30px rgba(43, 27, 8, 0.12), 0 0 0 1px rgba(78, 52, 46, 0.05);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow-color) 12%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-main) 5%, transparent);
     overflow: hidden;
 }
 
@@ -33,7 +31,7 @@
     gap: var(--space-2);
     min-height: 60px;
     padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
-    border-bottom: 1px solid rgba(78, 52, 46, 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
     flex-shrink: 0;
 }
 
@@ -54,7 +52,7 @@
     gap: 4px;
     min-height: 40px;
     padding: 0 var(--space-3);
-    border: 1px solid rgba(78, 52, 46, 0.18);
+    border: 1px solid color-mix(in srgb, var(--text-main) 18%, transparent);
     border-radius: var(--radius-full);
     background: transparent;
     color: var(--text-main);
@@ -66,7 +64,7 @@
 }
 
 .chat-panel-btn:hover:not(:disabled) {
-    background: rgba(78, 52, 46, 0.06);
+    background: color-mix(in srgb, var(--text-main) 6%, transparent);
 }
 
 .chat-panel-btn:disabled {
@@ -109,7 +107,7 @@
     border: none;
     border-radius: var(--radius-full);
     background: var(--brand-secondary);
-    color: #fffaf3;
+    color: var(--on-brand-secondary);
     font-weight: 700;
     font-size: var(--text-sm);
     cursor: pointer;
@@ -134,8 +132,8 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--espresso);
-    color: #fffaf3;
+    background: var(--solid-bg);
+    color: var(--on-solid);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -166,9 +164,9 @@
 .chat-welcome-prompt {
     min-height: 40px;
     padding: 0 var(--space-4);
-    border: 1px solid rgba(78, 52, 46, 0.18);
+    border: 1px solid color-mix(in srgb, var(--text-main) 18%, transparent);
     border-radius: var(--radius-full);
-    background: #fffdf9;
+    background: var(--surface-soft);
     color: var(--text-main);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -178,7 +176,7 @@
 
 .chat-welcome-prompt:hover {
     border-color: var(--brand-secondary);
-    background: #fff;
+    background: var(--surface-hover);
 }
 
 /* ---------- 訊息 ---------- */
@@ -223,9 +221,9 @@
     gap: var(--space-2);
     min-height: 40px;
     padding: 0 var(--space-3) 0 6px;
-    border: 1px solid rgba(139, 90, 43, 0.35);
+    border: 1px solid color-mix(in srgb, var(--brand-secondary) 35%, transparent);
     border-radius: var(--radius-full);
-    background: #fffaf3;
+    background: var(--surface);
     color: var(--text-main);
     font-weight: 700;
     font-size: var(--text-sm);
@@ -235,7 +233,7 @@
 
 .chat-cafe-chip:hover {
     border-color: var(--brand-secondary);
-    background: #fff;
+    background: var(--surface-hover);
 }
 
 .chat-cafe-chip-num {
@@ -243,7 +241,7 @@
     height: 26px;
     border-radius: 50%;
     background: var(--brand-secondary);
-    color: #fffaf3;
+    color: var(--on-brand-secondary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -297,7 +295,7 @@
 .pref-progress-track {
     height: 6px;
     border-radius: 3px;
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: color-mix(in srgb, var(--text-main) 8%, transparent);
     overflow: hidden;
 }
 
@@ -312,7 +310,7 @@
     min-height: 44px;
     padding: 8px 18px;
     background-color: var(--accent-color);
-    color: #fff;
+    color: var(--on-accent);
     border: none;
     border-radius: var(--radius-full);
     cursor: pointer;
@@ -323,7 +321,7 @@
 }
 
 .pref-recommend-btn:hover:not(:disabled) {
-    background-color: var(--text-main);
+    background-color: var(--accent-hover);
 }
 
 .pref-recommend-btn:disabled {
@@ -401,18 +399,18 @@
 }
 
 .action-btn:hover {
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: color-mix(in srgb, var(--text-main) 5%, transparent);
     color: var(--text-main);
 }
 
 .action-btn.active.like {
     color: var(--color-success);
-    background-color: rgba(46, 125, 50, 0.1);
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
 }
 
 .action-btn.active.dislike {
     color: var(--color-error);
-    background-color: rgba(211, 47, 47, 0.1);
+    background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
 }
 
 /* ---------- 思考中 ---------- */
@@ -502,8 +500,8 @@
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-radius: 18px 18px 18px 6px;
-    background: #fffdf9;
-    box-shadow: 0 4px 14px rgba(43, 27, 8, 0.1), 0 0 0 1px rgba(139, 90, 43, 0.18);
+    background: var(--surface-soft);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-color) 10%, transparent), 0 0 0 1px color-mix(in srgb, var(--brand-secondary) 18%, transparent);
     animation: fadeIn 0.25s ease;
 }
 
@@ -540,8 +538,8 @@
 
 .chat-offer-yes {
     border: none;
-    background: var(--espresso);
-    color: #fffaf3;
+    background: var(--solid-bg);
+    color: var(--on-solid);
 }
 
 .chat-offer-yes:disabled {
@@ -550,13 +548,13 @@
 }
 
 .chat-offer-no {
-    border: 1px solid rgba(78, 52, 46, 0.2);
+    border: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent);
     background: transparent;
     color: var(--text-main);
 }
 
 .chat-offer-no:hover {
-    background: rgba(78, 52, 46, 0.06);
+    background: color-mix(in srgb, var(--text-main) 6%, transparent);
 }
 
 .chat-bar-intro {
@@ -569,14 +567,14 @@
     padding: 0 var(--space-4);
     border: none;
     border-radius: var(--radius-full);
-    background: var(--espresso);
-    color: #fffaf3;
+    background: var(--solid-bg);
+    color: var(--on-solid);
     font-weight: 700;
     font-size: var(--text-sm);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    box-shadow: 0 6px 18px rgba(43, 27, 8, 0.25);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--shadow-color) 25%, transparent);
     cursor: pointer;
 }
 
@@ -592,13 +590,13 @@
     gap: var(--space-1);
     padding: 5px 5px 5px var(--space-5);
     border-radius: var(--radius-full);
-    background: #fffdf9;
-    box-shadow: 0 4px 14px rgba(43, 27, 8, 0.1), 0 0 0 1px rgba(78, 52, 46, 0.08);
+    background: var(--surface-soft);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-color) 10%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-main) 8%, transparent);
     transition: box-shadow 0.2s;
 }
 
 .chat-composer:focus-within {
-    box-shadow: 0 4px 14px rgba(43, 27, 8, 0.1), 0 0 0 2px var(--brand-secondary);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-color) 10%, transparent), 0 0 0 2px var(--brand-secondary);
 }
 
 .chat-composer-options {
@@ -618,7 +616,7 @@
 }
 
 .chat-composer-input::placeholder {
-    color: #8d7769;
+    color: var(--text-placeholder);
 }
 
 .chat-composer-send {
@@ -626,8 +624,8 @@
     height: 44px;
     border: none;
     border-radius: 50%;
-    background: var(--espresso);
-    color: #fffaf3;
+    background: var(--solid-bg);
+    color: var(--on-solid);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -649,7 +647,7 @@
     position: absolute;
     bottom: calc(100% + 10px);
     left: 0;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     overflow: hidden;
@@ -683,7 +681,7 @@
 }
 
 .chat-bar-wrap .chat-composer {
-    box-shadow: 0 10px 30px rgba(43, 27, 8, 0.25), 0 0 0 1px rgba(78, 52, 46, 0.08);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow-color) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-main) 8%, transparent);
 }
 
 @media (max-width: 600px) {

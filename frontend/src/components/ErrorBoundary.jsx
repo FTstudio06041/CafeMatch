@@ -71,9 +71,11 @@ export default class ErrorBoundary extends Component {
         margin: '0 auto',
         fontFamily: 'system-ui, "Microsoft JhengHei", sans-serif',
         lineHeight: 1.7,
+        // 色值用主題 token；樣式表若沒載到（例如載入失敗）就退回經典咖啡的顏色
+        color: 'var(--text-main, #4e342e)',
       }}>
         <h1 style={{ fontSize: 20, marginBottom: 8 }}>頁面載入失敗</h1>
-        <p style={{ color: '#7d6c59', marginTop: 0 }}>
+        <p style={{ color: 'var(--text-light, #7d6c59)', marginTop: 0 }}>
           先試「重新載入（清快取）」。若沒有改善，請按 Ctrl+Shift+R 強制重新載入
           （瀏覽器的 HTTP 快取只有這樣才清得掉）。若反覆出現，請把下面的訊息回報給開發者。
         </p>
@@ -81,15 +83,15 @@ export default class ErrorBoundary extends Component {
           onClick={this.handleHardReload}
           style={{
             font: 'inherit', fontWeight: 700, cursor: 'pointer',
-            border: '1px solid #432a00', background: '#432a00', color: '#fff',
+            border: '1px solid var(--accent-color, #432a00)', background: 'var(--accent-color, #432a00)', color: 'var(--on-accent, #fff)',
             borderRadius: 999, padding: '10px 22px', margin: '8px 0 20px',
           }}
         >
           重新載入（清快取）
         </button>
         <pre style={{
-          background: '#f6f1e8',
-          border: '1px solid #e7ddcf',
+          background: 'var(--surface-alt, #f6f1e8)',
+          border: '1px solid var(--border-color, #e7ddcf)',
           borderRadius: 8,
           padding: '12px 14px',
           overflowX: 'auto',

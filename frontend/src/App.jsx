@@ -2,6 +2,7 @@ import { useContext, useEffect, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthContext, AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ChatProvider } from './context/ChatContext';
 import './App.css';
 import GlobalAnnouncementModal from './components/GlobalAnnouncementModal';
@@ -55,12 +56,14 @@ function AppContent() {
 
 function App() {
   return (
-    <ToastProvider>
-      <PwaStatus />
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <PwaStatus />
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }
 

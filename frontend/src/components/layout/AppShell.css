@@ -4,9 +4,7 @@
    ========================================= */
 :root {
     --topnav-height: 64px;
-    --espresso: #4e342e;          /* 草圖裡的深咖啡色方塊 */
-    --espresso-soft: #5d4037;
-    --latte-surface: #f6eee4;     /* 深色方塊裡的淺色卡片 / 對話框底 */
+    /* 深咖啡色方塊（--emph-bg / --solid-bg）與對話框底（--latte-surface）已移到 themes.css */
 }
 
 .app-shell {
@@ -47,7 +45,7 @@
     gap: var(--space-4);
     padding: 0 clamp(16px, 3vw, 40px);
     background-color: var(--bg-main);
-    border-bottom: 1px solid rgba(78, 52, 46, 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
     position: relative;
     z-index: var(--z-header);
 }
@@ -78,7 +76,7 @@
     padding: 4px;
     border: none;
     border-radius: var(--radius-full);
-    background-color: rgba(78, 52, 46, 0.08);
+    background-color: color-mix(in srgb, var(--text-main) 8%, transparent);
     font: inherit;
 }
 
@@ -88,7 +86,7 @@
 }
 
 .topnav-seg.switch:hover {
-    background-color: rgba(78, 52, 46, 0.14);
+    background-color: color-mix(in srgb, var(--text-main) 14%, transparent);
 }
 
 /* 滑過時，另一頁的字先變深，提示「點下去會到這裡」 */
@@ -108,7 +106,7 @@
     left: 4px;
     width: calc((100% - 8px) / 2);
     border-radius: var(--radius-full);
-    background-color: var(--espresso);
+    background-color: var(--solid-bg);
     transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s;
 }
 
@@ -134,16 +132,16 @@
 }
 
 .topnav-seg-btn.active {
-    color: #fff;
+    color: var(--on-solid);
 }
 
 .topnav-login {
     min-height: 44px;
     padding: 0 var(--space-5);
-    border: 1.5px solid var(--espresso);
+    border: 1.5px solid var(--solid-bg);
     border-radius: var(--radius-full);
     background: transparent;
-    color: var(--espresso);
+    color: var(--solid-bg);
     font-weight: 800;
     font-size: 0.95rem;
     cursor: pointer;
@@ -151,8 +149,8 @@
 }
 
 .topnav-login:hover {
-    background-color: var(--espresso);
-    color: #fff;
+    background-color: var(--solid-bg);
+    color: var(--on-solid);
 }
 
 /* ---------- 頭像選單 ---------- */
@@ -174,7 +172,7 @@
 }
 
 .user-menu-trigger:hover {
-    background-color: rgba(78, 52, 46, 0.08);
+    background-color: color-mix(in srgb, var(--text-main) 8%, transparent);
 }
 
 .user-menu-avatar {
@@ -185,8 +183,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--espresso);
-    color: #fff;
+    background-color: var(--solid-bg);
+    color: var(--on-solid);
     font-weight: 800;
 }
 
@@ -211,7 +209,7 @@
 
 .user-menu-head {
     padding: var(--space-2) var(--space-3) var(--space-3);
-    border-bottom: 1px solid rgba(78, 52, 46, 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
     margin-bottom: var(--space-1);
 }
 
@@ -253,11 +251,166 @@
     color: var(--color-error);
 }
 
+/* ---------- 主題選單 ---------- */
+.theme-picker {
+    position: relative;
+}
+
+.theme-picker-trigger {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.theme-picker-trigger:hover,
+.theme-picker-trigger[aria-expanded='true'] {
+    background-color: color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+
+.theme-picker-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 304px;
+    max-width: calc(100vw - 32px);
+    padding: var(--space-2);
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    border: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-sticky);
+    animation: fadeIn 0.18s ease;
+}
+
+.theme-picker-title {
+    padding: var(--space-1) var(--space-3) var(--space-2);
+    color: var(--text-light);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.theme-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+    border: none;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+    background-color: color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.theme-option.active {
+    background-color: color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+/* 迷你版面預覽：底色上一塊面板、一塊深色方塊、一顆強調色圓點 */
+.theme-swatch {
+    position: relative;
+    flex-shrink: 0;
+    width: 52px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background: var(--sw-bg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 14%, transparent);
+    overflow: hidden;
+}
+
+.theme-swatch-surface {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    bottom: 5px;
+    width: 16px;
+    border-radius: 4px;
+    background: var(--sw-surface);
+}
+
+.theme-swatch-block {
+    position: absolute;
+    left: 25px;
+    right: 5px;
+    top: 5px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--sw-block);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.theme-swatch-dot {
+    position: absolute;
+    left: 25px;
+    bottom: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sw-accent);
+}
+
+.theme-option-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.theme-option-label {
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.theme-option-desc {
+    color: var(--text-light);
+    font-size: var(--text-xs);
+    line-height: var(--leading-tight);
+}
+
+.theme-option-check {
+    flex-shrink: 0;
+    color: var(--text-main);
+    opacity: 0;
+}
+
+.theme-option.active .theme-option-check {
+    opacity: 1;
+}
+
+/* 手機上主題鈕不在最右邊，選單改成對齊整條導覽列的右緣，才不會超出螢幕左側 */
+@media (max-width: 600px) {
+    .theme-picker {
+        position: static;
+    }
+    .theme-picker-pop {
+        right: 16px;
+        top: calc(100% + 4px);
+    }
+}
+
 /* ---------- 帳號設定彈窗 ---------- */
 .account-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(43, 27, 8, 0.4);
+    background: var(--scrim);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -274,7 +427,7 @@
     overflow-y: auto;
     padding: var(--space-6);
     border-radius: var(--radius-2xl);
-    background: #fffdfa;
+    background: var(--surface-soft);
     box-shadow: var(--shadow-lg);
     display: flex;
     flex-direction: column;
@@ -303,11 +456,11 @@
 .account-field input[type='text'] {
     min-height: 44px;
     padding: 0 var(--space-3);
-    border: 1px solid rgba(78, 52, 46, 0.2);
+    border: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent);
     border-radius: var(--radius-lg);
     font-size: var(--text-base);
     color: var(--text-main);
-    background: #fff;
+    background: var(--bg-card);
 }
 
 .account-avatar-row {
@@ -324,8 +477,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--espresso);
-    color: #fff;
+    background: var(--solid-bg);
+    color: var(--on-solid);
     font-size: 1.5rem;
     font-weight: 800;
 }
@@ -372,7 +525,7 @@
     border: none;
     border-radius: var(--radius-full);
     background: var(--color-error);
-    color: #fff;
+    color: var(--on-error);
     font-weight: 800;
     cursor: pointer;
 }
@@ -403,7 +556,7 @@
 }
 
 .icon-btn:hover {
-    background: rgba(78, 52, 46, 0.08);
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
 }
 
 @media (max-width: 600px) {
@@ -425,7 +578,8 @@
     }
 }
 
-@media (max-width: 380px) {
+/* 右側有主題鈕＋頁面切換＋登入/頭像，大部分手機寬度放不下品牌字：只留咖啡杯圖示（仍是回首頁的連結） */
+@media (max-width: 440px) {
     .topnav-brand span {
         display: none;
     }
