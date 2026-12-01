@@ -671,6 +671,29 @@
 }
 
 /* ---------- 手機／平板：浮在底部的輸入列 ---------- */
+/* 全寬毛玻璃帶：從畫面底部一路墊到輸入框上方，上緣漸層淡出，不會切出一條硬邊 */
+.chat-bar-backdrop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(92px + var(--inset-bottom));
+    z-index: var(--z-header);
+    pointer-events: none;
+    background: color-mix(in srgb, var(--bg-main) 55%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-mask-image: linear-gradient(to top, #000 72%, transparent);
+    mask-image: linear-gradient(to top, #000 72%, transparent);
+}
+
+/* 不支援毛玻璃的瀏覽器：改用較不透明的底色，至少能壓住底下的內容 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .chat-bar-backdrop {
+        background: color-mix(in srgb, var(--bg-main) 92%, transparent);
+    }
+}
+
 .chat-bar-wrap {
     position: fixed;
     left: 50%;

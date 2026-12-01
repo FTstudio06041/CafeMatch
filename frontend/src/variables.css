@@ -77,10 +77,11 @@
     --z-announcement: 1400; /* 全域公告（最上層阻斷） */
 }
 
-/* 裝成 App 的手機／平板：沒有瀏覽器的網址列與工具列墊著，上下再多內收一點 */
+/* 裝成 App 的手機／平板：沒有瀏覽器的網址列與工具列墊著，上下再多內收一點。
+   頂部多留 16px：只留 8px 時導覽列太貼近狀態列／動態島，看起來像被蓋到 */
 @media (display-mode: standalone) and (max-width: 1099px) {
     :root {
-        --inset-top: calc(env(safe-area-inset-top, 0px) + 8px);
+        --inset-top: calc(env(safe-area-inset-top, 0px) + 16px);
         --inset-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     }
 }

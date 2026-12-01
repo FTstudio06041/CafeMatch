@@ -239,21 +239,25 @@ export function ChatPanel({
 export function ChatBar({ onOpen, hasConversation, introCafe = null, onIntro }) {
   const { isTyping } = useChat();
   return (
-    <div className="chat-bar-wrap">
-      {introCafe && (
-        <button type="button" className="chat-bar-intro" onClick={() => onIntro(introCafe)} disabled={isTyping}>
-          <Sparkles size={15} aria-hidden="true" /> 請 AI 介紹「{introCafe.name}」
-        </button>
-      )}
-      <ChatComposer
-        onSent={onOpen}
-        onFocus={() => { if (hasConversation) onOpen(); }}
-        trailing={hasConversation ? (
-          <button type="button" className="icon-btn chat-bar-expand" onClick={onOpen} aria-label="展開對話">
-            <ChevronUp size={22} />
+    <>
+      {/* 輸入列後面的毛玻璃帶：底下捲過去的卡片、文字被模糊掉，不會跟輸入框搶視線 */}
+      <div className="chat-bar-backdrop" aria-hidden="true" />
+      <div className="chat-bar-wrap">
+        {introCafe && (
+          <button type="button" className="chat-bar-intro" onClick={() => onIntro(introCafe)} disabled={isTyping}>
+            <Sparkles size={15} aria-hidden="true" /> 請 AI 介紹「{introCafe.name}」
           </button>
-        ) : null}
-      />
-    </div>
+        )}
+        <ChatComposer
+          onSent={onOpen}
+          onFocus={() => { if (hasConversation) onOpen(); }}
+          trailing={hasConversation ? (
+            <button type="button" className="icon-btn chat-bar-expand" onClick={onOpen} aria-label="展開對話">
+              <ChevronUp size={22} />
+            </button>
+          ) : null}
+        />
+      </div>
+    </>
   );
 }
