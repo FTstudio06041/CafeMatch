@@ -12,6 +12,8 @@
     display: flex;
     flex-direction: column;
     min-height: 100%;
+    /* 裝成 App 的手機：底部讓開系統橫條 */
+    padding-bottom: var(--inset-bottom);
 
     /* 測驗用色票（--accent-warm / --accent-gold / --accent-cream 在 themes.css） */
     --glass-bg: color-mix(in srgb, var(--surface) 55%, transparent);
@@ -23,6 +25,12 @@
     /* 將背景色與文字色綁定在容器上，不再污染全域 body */
     background-color: var(--bg-main);
     color: var(--text-main);
+}
+
+/* 開場的下半部是波浪色、一路延伸到底；底部讓開系統橫條的那段內距也要同色，
+   不然手機 App 模式最下面會多一條頁面底色 */
+.quiz-page-container:has(> .quiz-content.intro-active) {
+    background-color: var(--bg-sidebar);
 }
 
 @keyframes quizPageEnter {
