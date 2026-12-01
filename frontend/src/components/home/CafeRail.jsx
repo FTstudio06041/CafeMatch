@@ -1,13 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import CafePhoto from '../cafe/CafePhoto';
-
-function openLabel(cafe) {
-  if (cafe.is_open_now === true) return '營業中';
-  if (cafe.today_hours === '今日公休') return '今日公休';
-  if (cafe.is_open_now === false) return '休息中';
-  return '';
-}
+import { openLabel } from '../cafe/cafeInfo';
 
 /** 方形店家卡：照片鋪滿，店名與評分壓在下緣的漸層上 */
 export function CafeTile({ cafe, badge, active, morph, onSelect, onHover }) {

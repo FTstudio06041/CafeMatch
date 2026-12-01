@@ -7,17 +7,11 @@ import CafeReports from './CafeReports';
 import CafeReviewsTab from './CafeReviewsTab';
 import { StarDisplay } from './Stars';
 import { toast } from '../../utils/toast';
+import { telHref, websiteLabel, websiteUrl } from './cafeInfo';
 import './CafeDetail.css';
 import './CafeFocus.css';
 
 const TODAY = ((new Date().getDay() + 6) % 7) + 1; // 1~7 = 週一~週日，和後端一致
-
-function websiteLabel(url) {
-  if (/facebook\.com/i.test(url)) return 'Facebook 粉專';
-  if (/instagram\.com/i.test(url)) return 'Instagram';
-  if (/lin\.ee|line\.me/i.test(url)) return 'LINE';
-  return '官方網站';
-}
 
 function OpenBadge({ cafe }) {
   if (cafe.is_open_now === true) return <span className="focus-open open">營業中</span>;
@@ -35,7 +29,7 @@ function OpenBadge({ cafe }) {
 export default function CafeFocusView({ cafe, user, onClose, onToggleState, onStatsChange, onLogin }) {
   const rootRef = useRef(null);
   const titleRef = useRef(null);
-  const website = /^https?:\/\//i.test(cafe.website) ? cafe.website : '';
+  const website = websiteUrl(cafe);
 
   // 換店時：焦點移到店名（鍵盤與螢幕閱讀器知道畫面換了）。
   // 單欄版面捲到地圖頂端，圖釘和店家資訊一起看得到；桌機一屏放得下，捲動不會發生
@@ -169,7 +163,7 @@ export default function CafeFocusView({ cafe, user, onClose, onToggleState, onSt
                 {cafe.phone && (
                   <li>
                     <Phone size={16} aria-hidden="true" />
-                    <a href={`tel:${cafe.phone.replace(/[^\d+]/g, '')}`}>{cafe.phone}</a>
+                    <a href={telHref(cafe.phone)}>{cafe.phone}</a>
                   </li>
                 )}
                 {website && (

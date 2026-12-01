@@ -202,6 +202,96 @@
     color: var(--on-solid);
 }
 
+/* ---------- 地圖／列表切換 ---------- */
+.home-map-layer {
+    height: 100%;
+}
+
+/* 靠工具列最右邊（地圖模式時在縮放鈕左側） */
+.map-view-toggle {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 4px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: var(--shadow-sm);
+}
+
+.map-view-toggle button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border: none;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.map-view-toggle button:hover:not(.active) {
+    color: var(--text-main);
+    background: color-mix(in srgb, var(--text-main) 7%, transparent);
+}
+
+.map-view-toggle button.active {
+    background: var(--solid-bg);
+    color: var(--on-solid);
+}
+
+/* 手機：切換鈕只留圖示，和篩選鈕排在同一行 */
+@media (max-width: 600px) {
+    .map-view-toggle button {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+    .map-view-label {
+        display: none;
+    }
+}
+
+/* 列表模式：工具列改成一般排版放在上方，下面接可捲動的店家列表；
+   地圖藏在底下（仍掛載），切回來時不必重新載入 */
+.home-map-card.list-mode {
+    display: flex;
+    flex-direction: column;
+    background: var(--latte-surface);
+}
+
+.home-map-card.list-mode .home-map-layer {
+    position: absolute;
+    inset: 0;
+    /* 整塊不繪製：MapLibre 的版權字樣自己設了 visibility: visible，只靠 visibility 藏不住 */
+    content-visibility: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.home-map-card.list-mode .map-toolbar {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex-shrink: 0;
+    padding: var(--space-3);
+}
+
+.home-map-card.list-mode .map-search,
+.home-map-card.list-mode .map-filter,
+.home-map-card.list-mode .map-view-toggle {
+    box-shadow: none;
+    background: var(--bg-card);
+}
+
+.home-map-card.list-mode .map-filter.active {
+    background: var(--solid-bg);
+}
+
 /* ---------- 你可能會喜歡／為你推薦 ---------- */
 .home-rail {
     container-type: inline-size;
