@@ -49,7 +49,7 @@ const pwa = VitePWA({
   // 有新版時只提示、由使用者按下才重新整理（見 PwaStatus.jsx），
   // 避免對話到一半頁面自己重載。
   registerType: 'prompt',
-  includeAssets: ['favicon.png', 'apple-touch-icon.png'],
+  includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png'],
   manifest: {
     id: '/',
     name: '啡你莫屬 CafeMatch',

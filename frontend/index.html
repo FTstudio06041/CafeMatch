@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +28,16 @@
     <!-- iOS「加入主畫面」用的圖示與名稱（manifest 由 vite-plugin-pwa 注入） -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="啡你莫屬" />
+    <!-- 分享到 LINE、Facebook、Discord 等平台時的預覽卡片；圖片要用完整網址 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="啡你莫屬 CafeMatch" />
+    <meta property="og:title" content="啡你莫屬 CafeMatch" />
+    <meta property="og:description" content="透過人格測驗與探索系統，找到最適合自己風格的咖啡廳。" />
+    <meta property="og:url" content="https://cafematch.net/" />
+    <meta property="og:image" content="https://cafematch.net/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>啡你莫屬 CafeMatch</title>
     <script>
       // 統一使用不含 www 的網域。Google 登入的回呼網址固定是 cafematch.net，
